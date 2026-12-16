@@ -1,0 +1,12 @@
+Reproducible Extraction Procedure — The Chart Without a CSV
+==============================================================
+
+1. Monitor the GA6 Question 2 status endpoint (/night-chart-status) until `"active": true` is returned.
+2. On the GA6 assignment page, click "Refresh status" to reveal `#q-night-chart-server-controls`, then click "Open your chart" to open the interactive chart page in a browser.
+3. Read the Assignment ID (`167071ab54527e17d85048d7`) displayed on the chart page.
+4. The chart page renders a `<canvas>` line chart along with 12 accessible date buttons (`D01` through `D12`).
+5. Click each date button (`D01`..`D12`) sequentially:
+   - Each click updates the live status region with the selected date label (`Dxx · USD`) and an inline PNG image (`img[alt="Exact revenue shown in digits"]`) containing the exact whole-dollar integer.
+   - Capture/inspect the rendered digit image for each date and cross-check its magnitude against the `<canvas>` y-axis (`0k`–`100k`).
+6. Assemble `report.json` with keys `"assignment"` (string) and `"values"` (object mapping `"D01"`..`"D12"` to integer USD values).
+7. Commit `report.json`, `README.md`, and `extract.txt` together in the same commit to a public GitHub repository (without any student email, sign-in link, or token), push, and submit the commit permalink to `report.json`.
